@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:news_app_hti_online/core/routes_manager.dart';
 import 'package:news_app_hti_online/features/home/categories_view/categories_view.dart';
 import 'package:news_app_hti_online/features/home/home_drawer/home_drawer.dart';
 import 'package:news_app_hti_online/features/home/sources_view/sources_view.dart';
@@ -12,31 +13,40 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
- late  Widget homeView = CategoriesView(onCategoryItemClicked: onCategoryItemClicked,);
+  late Widget homeView = CategoriesView(
+    onCategoryItemClicked: onCategoryItemClicked,
+  );
 
-String title = "Home";
- @override
+  String title = "Home";
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.pushNamed(context, RoutesManager.search);
+            },
+            icon: Icon(Icons.search),
+          ),
+        ],
       ),
-      drawer: HomeDrawer(goToHome: goToHome,),
-      body:homeView
+      drawer: HomeDrawer(goToHome: goToHome),
+      body: homeView,
     );
   }
 
-void goToHome(){
-     homeView = CategoriesView(onCategoryItemClicked: onCategoryItemClicked,);
+  void goToHome() {
+    homeView = CategoriesView(onCategoryItemClicked: onCategoryItemClicked);
     Navigator.pop(context);
-    setState(() {
+    setState(() {});
+  }
 
-    });
-}
-  void onCategoryItemClicked(CategoryModel category){
+  void onCategoryItemClicked(CategoryModel category) {
     setState(() {
       title = category.name;
-      homeView = SourcesView(category: category,);
+      homeView = SourcesView(category: category);
     });
   }
 }
